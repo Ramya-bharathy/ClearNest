@@ -1,0 +1,7 @@
+,pred_Plumbing,pred_Electrical,pred_Security,pred_Cleanliness,pred_Lift,pred_Other
+true_Plumbing,6,0,0,0,0,0
+true_Electrical,0,6,0,0,0,0
+true_Security,1,0,5,0,0,0
+true_Cleanliness,0,0,0,6,0,0
+true_Lift,0,0,0,0,6,0
+true_Other,0,0,1,2,0,3

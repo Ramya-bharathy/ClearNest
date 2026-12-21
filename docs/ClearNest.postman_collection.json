@@ -1,0 +1,450 @@
+{
+  "info": {
+    "name": "ClearNest API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "resident_token",
+      "value": ""
+    },
+    {
+      "key": "admin_token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Register resident",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/auth/register",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test Resident\",\n  \"email\": \"test@example.com\",\n  \"password\": \"StrongPass123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Login resident (set resident_token)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/auth/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "username",
+              "value": "resident@clearnest.local"
+            },
+            {
+              "key": "password",
+              "value": "<your SEED_RESIDENT_PASSWORD>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Login admin (set admin_token)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/auth/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "username",
+              "value": "admin@clearnest.local"
+            },
+            {
+              "key": "password",
+              "value": "<your SEED_ADMIN_PASSWORD>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Current user",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/auth/me",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "me"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Submit complaint",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/complaints",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "complaints"
+          ]
+        },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "title",
+              "value": "Lift stuck"
+            },
+            {
+              "key": "description",
+              "value": "The lift is stuck between floors with people inside"
+            },
+            {
+              "key": "building",
+              "value": "Block A"
+            },
+            {
+              "key": "floor",
+              "value": "3"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "My complaints",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/complaints/mine",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "complaints",
+            "mine"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Complaint detail",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/complaints/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "complaints",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Admin: list/search/filter",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/complaints?category=Lift&status=Open&urgent=true&q=lift",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "complaints?category=Lift&status=Open&urgent=true&q=lift"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Admin: start work",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/complaints/1/status",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "complaints",
+            "1",
+            "status"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"In Progress\",\n  \"note\": \"Technician assigned\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Admin: resolve",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/complaints/1/status",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "complaints",
+            "1",
+            "status"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"Resolved\",\n  \"resolution_description\": \"Door sensor fault\",\n  \"actions_taken\": \"Replaced door sensor and tested\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Resident: feedback",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/complaints/1/feedback",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "complaints",
+            "1",
+            "feedback"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rating\": 4,\n  \"comment\": \"Fixed quickly\",\n  \"issue_fixed\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "Resident: request reopen",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/complaints/1/reopen",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "complaints",
+            "1",
+            "reopen"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reason\": \"The lift stopped working again today\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Admin: decide reopen",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/complaints/1/reopen-decision",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "complaints",
+            "1",
+            "reopen-decision"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"approve\": true,\n  \"note\": \"Reopened\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Admin: analytics",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{admin_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/analytics",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "analytics"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Urgency rules",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{resident_token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/urgency/rules",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "urgency",
+            "rules"
+          ]
+        }
+      }
+    }
+  ]
+}

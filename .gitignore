@@ -1,0 +1,26 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Env / secrets
+.env
+# Node
+node_modules/
+frontend/dist/
+# Uploads (keep folder only)
+uploads/*
+!uploads/.gitkeep
+# Test DB
+*.db
+.vscode/
+
+# Resident activation codes (sensitive)
+resident_activation_codes.csv
+
+# Database backups (private)
+clearnest_backup.sql
+
+# Database backups (private)
+clearnest_backup.sql

@@ -1,0 +1,41 @@
+tests/test_api.py::test_register_creates_resident_and_hashes_password PASSED
+tests/test_api.py::test_register_cannot_choose_admin_role PASSED
+tests/test_api.py::test_duplicate_and_weak_registration_rejected PASSED
+tests/test_api.py::test_login_wrong_password PASSED
+tests/test_api.py::test_protected_endpoints_need_token PASSED
+tests/test_api.py::test_resident_cannot_use_admin_endpoints PASSED
+tests/test_api.py::test_admin_cannot_submit_complaints PASSED
+tests/test_api.py::test_resident_cannot_view_others_complaint PASSED
+tests/test_api.py::test_submit_sets_open_category_confidence_and_timestamp PASSED
+tests/test_api.py::test_submit_validation PASSED
+tests/test_api.py::test_urgent_complaint_flagged_and_critical PASSED
+tests/test_api.py::test_photo_upload_valid_and_invalid PASSED
+tests/test_api.py::test_36_sample_complaints_through_api PASSED
+tests/test_api.py::test_status_workflow_and_invalid_transitions PASSED
+tests/test_api.py::test_resolving_requires_resolution_details PASSED
+tests/test_api.py::test_feedback_only_after_resolved_and_once PASSED
+tests/test_api.py::test_reopen_request_approve_and_decline PASSED
+tests/test_api.py::test_admin_search_and_filters PASSED
+tests/test_api.py::test_analytics_avg_resolution_and_pending_over_3_days PASSED
+tests/test_api.py::test_recurring_detection_and_building_analytics PASSED
+tests/test_api.py::test_urgency_rules_and_categories_endpoints PASSED
+tests/test_ml_and_rules.py::test_exactly_six_categories PASSED
+tests/test_ml_and_rules.py::test_train_and_test_are_disjoint_and_test_has_30_plus PASSED
+tests/test_ml_and_rules.py::test_classifier_accuracy_on_independent_test_set PASSED
+tests/test_ml_and_rules.py::test_saved_metrics_have_required_fields PASSED
+tests/test_ml_and_rules.py::test_unfamiliar_text_falls_back_to_other_with_flag PASSED
+tests/test_ml_and_rules.py::test_urgent_rules_fire[Water is leaking into the electrical panel near the stairs-water_near_electrics] PASSED
+tests/test_ml_and_rules.py::test_urgent_rules_fire[Sparks coming out of the socket in the kitchen-sparks] PASSED
+tests/test_ml_and_rules.py::test_urgent_rules_fire[There is a burning smell from the switch board-burning_smell] PASSED
+tests/test_ml_and_rules.py::test_urgent_rules_fire[People are stuck in the lift between floors-lift_entrapment] PASSED
+tests/test_ml_and_rules.py::test_urgent_rules_fire[Intruder tried to break into the ground floor flat-security_threat] PASSED
+tests/test_ml_and_rules.py::test_urgent_rules_fire[I smell gas leak in the corridor-gas_leak] PASSED
+tests/test_ml_and_rules.py::test_urgent_rules_fire[Live wire hanging near the playground-electric_shock] PASSED
+tests/test_ml_and_rules.py::test_non_urgent_not_flagged[Garbage not collected for two days] PASSED
+tests/test_ml_and_rules.py::test_non_urgent_not_flagged[Tap is dripping in the kitchen] PASSED
+tests/test_ml_and_rules.py::test_non_urgent_not_flagged[The lift is slow and noisy] PASSED
+tests/test_ml_and_rules.py::test_non_urgent_not_flagged[Please repaint the parking lines] PASSED
+tests/test_ml_and_rules.py::test_non_urgent_not_flagged[Water leaking from the bathroom tap] PASSED
+tests/test_ml_and_rules.py::test_urgency_independent_of_category PASSED
+tests/test_ml_and_rules.py::test_priority_levels PASSED
+============================= 40 passed in 30.71s ==============================
